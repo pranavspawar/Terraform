@@ -11,28 +11,9 @@ This repository contains two examples:
 
 ## Architecture
 
-The flow below shows how the selected Terraform workspace determines module inputs and the AWS resources managed by Terraform.
+![Terraform AWS multi-environment architecture](docs/terraform-multi-environment-architecture.svg)
 
-```mermaid
-flowchart TB
-    A["Developer<br/>Git clone / code change"] --> B["Terraform CLI"]
-    B --> C["Select workspace<br/>dev / stg-test / prod"]
-    C --> D["Root configuration<br/>local.env + local.current"]
-    D --> E["Environment-specific inputs<br/>counts + EC2 instance type"]
-    E --> F["Reusable Terraform modules"]
-    F --> G["EC2 module"]
-    F --> H["S3 module"]
-    F --> I["DynamoDB module"]
-    G --> J["AWS resources<br/>EC2 instances"]
-    H --> K["AWS resources<br/>S3 buckets"]
-    I --> L["AWS resources<br/>DynamoDB tables"]
-    M["AWS provider<br/>us-west-1"] --> J
-    M --> K
-    M --> L
-    N["Terraform state<br/>tracks managed resources"] <--> B
-```
-
-Editable diagram source: [`docs/terraform-multi-environment-architecture.mmd`](docs/terraform-multi-environment-architecture.mmd).
+The editable diagram source is available at [`docs/terraform-multi-environment-architecture.mmd`](docs/terraform-multi-environment-architecture.mmd).
 
 ## Environment configuration
 
@@ -73,6 +54,7 @@ Terraform/
 ├── terraform-ec2-creation/
 ├── terraform.tf
 ├── docs/
+│   ├── terraform-multi-environment-architecture.svg
 │   └── terraform-multi-environment-architecture.mmd
 └── README.md
 ```
