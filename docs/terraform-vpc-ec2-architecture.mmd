@@ -1,0 +1,13 @@
+flowchart TB
+    A["Developer / Terraform CLI"] --> B["Terraform configuration<br/>ec2-vpc.tf + terraform.tf"]
+    B --> C["AWS Provider<br/>ap-south-1"]
+    C --> D["Custom VPC<br/>10.0.0.0/16"]
+    D --> E["Internet Gateway"]
+    D --> F["Subnet<br/>10.0.1.0/24"]
+    E --> G["Route Table<br/>0.0.0.0/0 → IGW"]
+    G --> H["Subnet Route Table Association"]
+    H --> F
+    F --> I["EC2 Instance<br/>Ubuntu 22.04 • t3.micro"]
+    J["SSH Key Pair<br/>deployer-key.pub"] --> I
+    K["Security Group<br/>SSH 22 • HTTP 80 • Egress"] --> I
+    I --> L["AWS EC2 Resource"]
